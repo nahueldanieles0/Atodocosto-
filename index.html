@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TODO A COSTO | Electrodomésticos, Tecnología, Muebles y Aire Libre</title>
+  <meta name="description" content="TODO A COSTO - Tu casa, mejor. Electrodomésticos, tecnología, muebles y artículos para el aire libre con cuotas sin interés y envíos a todo el país. Sitio de demostración.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- ============ BARRA SUPERIOR ============ -->
+  <div class="barra-superior">
+    <div class="contenedor barra-superior__fila">
+      <p class="barra-superior__item">
+        <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17.5" cy="17" r="2"/></svg>
+        Envíos a todo el país
+      </p>
+      <ul class="barra-superior__lista">
+        <li><a href="#seccion-ofertas">Ofertas del mes</a></li>
+        <li><a href="#sucursales">Sucursales</a></li>
+        <li>
+          <a class="barra-superior__wsp" href="https://api.whatsapp.com/send/?phone=5491100000000&amp;text=Hola%21&amp;app_absent=0" target="_blank" rel="noopener">
+            <img src="assets/img/whatsapp.svg" alt="" width="14" height="14"> WhatsApp
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ CABECERA ============ -->
+  <header class="cabecera" id="cabecera">
+    <div class="contenedor cabecera__fila">
+      <button class="boton-icono cabecera__menu" id="boton-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de categorías">
+        <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg>
+      </button>
+
+      <a class="logo" href="index.html">
+        <span class="logo__texto">TODO<em>A COSTO</em></span>
+      </a>
+
+      <form class="buscador" id="buscador" role="search" autocomplete="off">
+        <label class="visualmente-oculto" for="campo-busqueda">Buscar productos</label>
+        <input class="buscador__campo" id="campo-busqueda" type="search" name="q" placeholder="¿Qué estás buscando?" >
+        <button class="buscador__boton" type="submit" aria-label="Buscar">
+          <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 2a8 8 0 1 0 4.9 14.32l5.39 5.38 1.41-1.41-5.38-5.39A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+        </button>
+        <ul class="sugerencias" id="sugerencias" hidden></ul>
+      </form>
+
+      <div class="cabecera__acciones">
+        <a class="accion" href="#sucursales">
+          <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <span>Sucursales</span>
+        </a>
+        <a class="accion" href="#ingresar">
+          <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4z"/></svg>
+          <span>Ingresar</span>
+        </a>
+        <button class="accion accion--carrito" id="boton-carrito" aria-label="Carrito de compras, 0 productos">
+          <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4h14l-1.6 8.4A2 2 0 0 1 17.44 14H9.1l-.44 2H19v2H8a2 2 0 0 1-1.96-2.4l.5-2.5L4.6 4.9 3 4.5V2.5l3.2.8L7 4z"/><circle cx="10" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+          <span class="accion__contador" id="contador-carrito">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ MENÚ PRINCIPAL ============ -->
+    <nav class="menu" id="menu-principal" aria-label="Categorías principales">
+      <div class="contenedor">
+        <ul class="menu__lista">
+          <li><a href="#seccion-ofertas" class="menu__enlace menu__enlace--destacado">Destacados del Mes</a></li>
+          <li><a href="#seccion-ofertas" class="menu__enlace">Televisores</a></li>
+          <li><a href="#seccion-ofertas" class="menu__enlace">Calefacción</a></li>
+          <li><a href="#seccion-regalos" class="menu__enlace">Celulares</a></li>
+          <li><a href="#" class="menu__enlace" data-demo>Sommier</a></li>
+          <li><a href="#seccion-ofertas" class="menu__enlace">Lavarropas</a></li>
+          <li><a href="#" class="menu__enlace" data-demo>Muebles</a></li>
+          <li><a href="#seccion-ofertas" class="menu__enlace">Termotanques</a></li>
+          <li><a href="#medios-de-pago" class="menu__enlace menu__enlace--promos">Promos bancarias</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ FRANJA DE PROMOS ============ -->
+    <div class="franja-promos">
+      <div class="contenedor franja-promos__fila">
+        <p class="franja-promos__item">
+          <span class="franja-promos__fuego" aria-hidden="true">🔥</span>
+          <strong>10%</strong> S/Interés NaranjaX en todos los productos
+          <a href="#medios-de-pago" class="franja-promos__link">VER MÁS</a>
+        </p>
+        <p class="franja-promos__item franja-promos__item--oculto-mobile">
+          <strong>9 cuotas</strong> S/Interés en todos los productos
+          <a href="#medios-de-pago" class="franja-promos__link">VER MÁS</a>
+        </p>
+        <p class="franja-promos__item franja-promos__item--oculto-mobile">
+          <strong>4%</strong> de interés con DÉBITO
+          <a href="#medios-de-pago" class="franja-promos__link">VER MÁS</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- ============ CARRUSEL PRINCIPAL ============ -->
+    <section class="hero" aria-label="Ofertas destacadas">
+      <div class="contenedor hero__contenedor">
+        <div class="hero__pista" id="hero-pista">
+          <a class="hero__slide" href="#seccion-ofertas">
+            <img src="assets/img/banner-1.png" alt="Smart TV Crystal UHD con 25% OFF y 12 cuotas sin interés" width="861" height="660">
+          </a>
+          <a class="hero__slide" href="#seccion-ofertas">
+            <img src="assets/img/banner-4.png" alt="Termotanques con 20% OFF y 12 cuotas sin interés" width="861" height="663">
+          </a>
+          <a class="hero__slide" href="#seccion-ofertas">
+            <img src="assets/img/banner-2.png" alt="Heladeras con 35% OFF y 12 cuotas sin interés" width="802" height="660">
+          </a>
+        </div>
+        <button class="hero__flecha hero__flecha--izq" type="button" data-hero="prev" aria-label="Oferta anterior">
+          <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4-1.4 1.4L5.2 12l8.8-8.8z"/></svg>
+        </button>
+        <button class="hero__flecha hero__flecha--der" type="button" data-hero="next" aria-label="Oferta siguiente">
+          <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.6 4.6 16 12l-7.4 7.4-1.4-1.4L14.6 12 7.2 4.6z"/></svg>
+        </button>
+        <div class="hero__puntos" id="hero-puntos" role="tablist" aria-label="Elegir oferta destacada"></div>
+      </div>
+      <p class="franja-envios">
+        <span aria-hidden="true">🚚</span> Ingresá tu ubicación en <a href="#sucursales">Sucursales</a> para ver tu zona de Envío Gratis.
+      </p>
+    </section>
+
+    <!-- ============ ACCESOS RÁPIDOS ============ -->
+    <nav class="accesos" aria-label="Accesos rápidos">
+      <div class="contenedor">
+        <ul class="accesos__lista">
+          <li><a class="accesos__item" href="#seccion-ofertas"><span class="accesos__icono" aria-hidden="true">⭐</span>Destacados del Mes</a></li>
+          <li><a class="accesos__item" href="#seccion-ofertas"><span class="accesos__icono" aria-hidden="true">📺</span>Televisores</a></li>
+          <li><a class="accesos__item" href="#seccion-ofertas"><span class="accesos__icono" aria-hidden="true">🔥</span>Calefacción</a></li>
+          <li><a class="accesos__item" href="#seccion-regalos"><span class="accesos__icono" aria-hidden="true">📱</span>Celulares</a></li>
+          <li><a class="accesos__item" href="#seccion-regalos"><span class="accesos__icono" aria-hidden="true">🛏️</span>Sommier</a></li>
+          <li><a class="accesos__item" href="#seccion-ofertas"><span class="accesos__icono" aria-hidden="true">🧺</span>Lavarropas</a></li>
+          <li><a class="accesos__item" href="#seccion-ofertas"><span class="accesos__icono" aria-hidden="true">🚿</span>Termotanques</a></li>
+          <li><a class="accesos__item" href="#medios-de-pago"><span class="accesos__icono" aria-hidden="true">💳</span>Promos bancarias</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="servicios" aria-label="Beneficios de comprar en TODO A COSTO">
+      <div class="contenedor servicios__fila">
+        <article class="servicio">
+          <img src="assets/img/icon-envios.svg" alt="" width="46" height="46">
+          <div>
+            <h3 class="servicio__titulo">Envíos gratis</h3>
+            <p class="servicio__texto">Ingresá en <a href="#sucursales">Sucursales</a> para ver tu zona de envíos gratis.</p>
+          </div>
+        </article>
+        <article class="servicio">
+          <img src="assets/img/icon-compra.svg" alt="" width="46" height="46">
+          <div>
+            <h3 class="servicio__titulo">Compra Segura</h3>
+            <p class="servicio__texto">Tus datos y tus pagos están protegidos.</p>
+          </div>
+        </article>
+        <article class="servicio servicios__pagos">
+          <h3 class="servicio__titulo">Medios de pago</h3>
+          <ul class="servicios__logos">
+            <li><a href="#medios-de-pago" aria-label="Promociones bancarias 1"><img src="assets/img/pago-01.svg" alt="" width="60" height="28"></a></li>
+            <li><a href="#medios-de-pago" aria-label="Promociones bancarias 2"><img src="assets/img/pago-02.svg" alt="" width="60" height="28"></a></li>
+            <li><a href="#medios-de-pago" aria-label="Promociones bancarias 3"><img src="assets/img/pago-03.svg" alt="" width="60" height="28"></a></li>
+            <li><a href="#medios-de-pago" aria-label="Promociones bancarias 4"><img src="assets/img/pago-04.svg" alt="" width="60" height="28"></a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ TILES DE CATEGORÍAS ============ -->
+    <section class="categorias" aria-labelledby="titulo-categorias">
+      <h2 class="visualmente-oculto" id="titulo-categorias">Comprar por categoría</h2>
+      <div class="contenedor">
+        <ul class="categorias__lista">
+          <li><a class="categoria" href="#seccion-ofertas"><img src="assets/img/tile-tv.png" alt="" width="220" height="220" loading="lazy"><span class="categoria__nombre">TV</span></a></li>
+          <li><a class="categoria" href="#seccion-ofertas"><img src="assets/img/tile-aires.png" alt="" width="220" height="220" loading="lazy"><span class="categoria__nombre">Aires</span></a></li>
+          <li><a class="categoria" href="#seccion-ofertas"><img src="assets/img/tile-heladeras.png" alt="" width="220" height="220" loading="lazy"><span class="categoria__nombre">Heladeras</span></a></li>
+          <li><a class="categoria" href="#seccion-regalos"><img src="assets/img/tile-notebook.png" alt="" width="220" height="220" loading="lazy"><span class="categoria__nombre">Notebook</span></a></li>
+          <li><a class="categoria" href="#seccion-ofertas"><img src="assets/img/tile-lavado.png" alt="" width="220" height="220" loading="lazy"><span class="categoria__nombre">Lavado</span></a></li>
+          <li><a class="categoria" href="#" data-demo><img src="assets/img/tile-sommier.png" alt="" width="220" height="220" loading="lazy"><span class="categoria__nombre">Sommier y Colchón</span></a></li>
+          <li><a class="categoria" href="#" data-demo><img src="assets/img/tile-cocinas.png" alt="" width="220" height="220" loading="lazy"><span class="categoria__nombre">Cocinas</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SECCIONES DE PRODUCTOS (las genera main.js) ============ -->
+    <div id="secciones-productos"></div>
+
+    <!-- ============ MEDIOS DE PAGO ============ -->
+    <section class="medios" id="medios-de-pago" aria-labelledby="titulo-medios">
+      <div class="contenedor">
+        <h2 class="medios__titulo" id="titulo-medios">Cuotas sin interés todos los días</h2>
+        <a class="medios__banner" href="#medios-de-pago">
+          <img src="assets/img/medios-de-pago.gif" alt="12 cuotas sin interés con todos los bancos, todos los días" width="1200" height="120" loading="lazy">
+        </a>
+        <ul class="medios__lista">
+          <li><img src="assets/img/pago-01.svg" alt="Medio de pago 1" width="70" height="34" loading="lazy"></li>
+          <li><img src="assets/img/pago-02.svg" alt="Medio de pago 2" width="70" height="34" loading="lazy"></li>
+          <li><img src="assets/img/pago-03.svg" alt="Medio de pago 3" width="70" height="34" loading="lazy"></li>
+          <li><img src="assets/img/pago-04.svg" alt="Medio de pago 4" width="70" height="34" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SUCURSALES ============ -->
+    <section class="sucursales" id="sucursales" aria-labelledby="titulo-sucursales">
+      <div class="contenedor">
+        <h2 class="medios__titulo" id="titulo-sucursales">Nuestras sucursales</h2>
+        <ul class="sucursales__lista">
+          <li class="sucursal"><h3>Casa Central</h3><p>Av. Siempre Abierta 1234, Ciudad</p><p>Lunes a sábados de 9 a 20 h</p></li>
+          <li class="sucursal"><h3>Sucursal Norte</h3><p>Ruta 9 km 45, Localidad Norte</p><p>Lunes a sábados de 9 a 19 h</p></li>
+          <li class="sucursal"><h3>Sucursal Sur</h3><p>Belgrano 850, Localidad Sur</p><p>Lunes a viernes de 9 a 18 h</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <div class="pie__columna">
+        <h2 class="pie__titulo">Categorías</h2>
+        <ul class="pie__lista">
+          <li><a href="#seccion-ofertas">Lavarropas y secarropas</a></li>
+          <li><a href="#seccion-ofertas">Heladeras y freezers</a></li>
+          <li><a href="#seccion-ofertas">Cocinas y hornos</a></li>
+          <li><a href="#seccion-ofertas">Aires acondicionados</a></li>
+          <li><a href="#seccion-ofertas">Televisores</a></li>
+          <li><a href="#seccion-regalos">Celulares y notebooks</a></li>
+          <li><a href="#seccion-airelibre">Muebles de jardín y camping</a></li>
+          <li><a href="#seccion-airelibre">Herramientas</a></li>
+        </ul>
+      </div>
+      <div class="pie__columna">
+        <h2 class="pie__titulo">Institucional</h2>
+        <ul class="pie__lista">
+          <li><a href="#" data-demo>Quiénes somos</a></li>
+          <li><a href="#sucursales">Sucursales</a></li>
+          <li><a href="#medios-de-pago">Promociones bancarias</a></li>
+          <li><a href="#" data-demo>Términos y condiciones</a></li>
+          <li><a href="#" data-demo>Defensa del consumidor</a></li>
+          <li><a href="#" data-demo>Botón de arrepentimiento</a></li>
+        </ul>
+      </div>
+      <div class="pie__columna">
+        <h2 class="pie__titulo">Ayuda</h2>
+        <ul class="pie__lista">
+          <li><a href="#" data-demo>Medios de pago</a></li>
+          <li><a href="#" data-demo>Envíos y entregas</a></li>
+          <li><a href="#" data-demo>Cambios y devoluciones</a></li>
+          <li><a href="#" data-demo>Preguntas frecuentes</a></li>
+          <li><a href="#" data-demo>Trabajá con nosotros</a></li>
+        </ul>
+      </div>
+      <div class="pie__columna pie__columna--contacto">
+        <h2 class="pie__titulo">Atención al cliente</h2>
+        <ul class="contacto">
+          <li>
+            <img src="assets/img/whatsapp.svg" alt="" width="18" height="18">
+            <a href="https://api.whatsapp.com/send/?phone=5491100000000&amp;text=Hola%21&amp;app_absent=0" target="_blank" rel="noopener">+54 9 11 0000-0000</a>
+          </li>
+          <li>
+            <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v10h14V7l-7 5-7-5zm0 0 7 5 7-5"/></svg>
+            <a href="mailto:hola@todocosto.com.ar">hola@todocosto.com.ar</a>
+          </li>
+          <li>
+            <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 21h20L12 2zm0 4.6L18.4 19H5.6L12 6.6z"/></svg>
+            <span>Av. Siempre Abierta 1234, Ciudad</span>
+          </li>
+        </ul>
+        <ul class="redes" aria-label="Redes sociales">
+          <li><a href="#" data-demo aria-label="Instagram">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2c2.7 0 3 0 4.1.1 1.1 0 1.8.2 2.4.5.7.2 1.2.6 1.7 1.1.5.5.8 1 1.1 1.7.2.6.4 1.3.5 2.4.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c0 1.1-.2 1.8-.5 2.4-.2.7-.6 1.2-1.1 1.7-.5.5-1 .8-1.7 1.1-.6.2-1.3.4-2.4.5-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-1.1 0-1.8-.2-2.4-.5-.7-.2-1.2-.6-1.7-1.1-.5-.5-.8-1-1.1-1.7-.2-.6-.4-1.3-.5-2.4C2 15 2 14.7 2 12s0-3 .1-4.1c0-1.1.2-1.8.5-2.4.2-.7.6-1.2 1.1-1.7.5-.5 1-.8 1.7-1.1.6-.2 1.3-.4 2.4-.5C9 2 9.3 2 12 2zm0 1.8c-2.7 0-3 0-4 .1-.9 0-1.4.2-1.7.3-.4.2-.7.4-1 .7-.3.3-.5.6-.7 1-.1.3-.3.8-.3 1.7-.1 1-.1 1.3-.1 4s0 3 .1 4c0 .9.2 1.4.3 1.7.2.4.4.7.7 1 .3.3.6.5 1 .7.3.1.8.3 1.7.3 1 .1 1.3.1 4 .1s3 0 4-.1c.9 0 1.4-.2 1.7-.3.4-.2.7-.4 1-.7.3-.3.5-.6.7-1 .1-.3.3-.8.3-1.7.1-1 .1-1.3.1-4s0-3-.1-4c0-.9-.2-1.4-.3-1.7-.2-.4-.4-.7-.7-1-.3-.3-.6-.5-1-.7-.3-.1-.8-.3-1.7-.3-1-.1-1.3-.1-4-.1zm0 3a5.2 5.2 0 1 1 0 10.4 5.2 5.2 0 0 1 0-10.4zm0 1.8a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zm5.4-3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+          </a></li>
+          <li><a href="#" data-demo aria-label="Facebook">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.3 0-1.3-.1-2.45-.1-2.4 0-4.05 1.45-4.05 4.15V10.9H7.5V14h2.7v8z"/></svg>
+          </a></li>
+          <li><a href="#" data-demo aria-label="YouTube">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.6 7.2s-.2-1.4-.8-2c-.75-.8-1.6-.8-2-.85C16 4.15 12 4.15 12 4.15s-4 0-6.8.2c-.4.05-1.25.05-2 .85-.6.6-.8 2-.8 2S2.2 8.84 2.2 10.5v1.55c0 1.66.2 3.3.2 3.3s.2 1.4.8 2c.75.8 1.75.77 2.2.86 1.6.15 6.6.2 6.6.2s4 0 6.8-.21c.4-.05 1.25-.05 2-.85.6-.6.8-2 .8-2s.2-1.64.2-3.3V10.5c0-1.66-.2-3.3-.2-3.3zM10 14.2V8.7l5.2 2.76z"/></svg>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__legal">
+      <div class="contenedor pie__legal-fila">
+        <p>© <span id="anio">2026</span> TODO A COSTO. Todos los derechos reservados.</p>
+        <p class="pie__aviso">Sitio de demostración creado con fines académicos. No es una tienda real: no se procesan compras, pagos ni envíos.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <button class="boton-arriba" id="boton-arriba" type="button" aria-label="Volver arriba">
+    <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5.2 4.6 12.6 6 14l6-6 6 6 1.4-1.4z"/></svg>
+  </button>
+
+  <script src="js/productos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
